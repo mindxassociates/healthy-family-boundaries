@@ -228,7 +228,7 @@ function update(){const done=checks.filter(x=>x.checked).length;bar.style.width=
 try{JSON.parse(storage.get('checks','[]')).forEach((v,i)=>checks[i]&&(checks[i].checked=Boolean(v)))}catch(e){} checks.forEach(x=>x.addEventListener('change',update));update();
 async function copyPhrase(btn){const clone=btn.parentElement.cloneNode(true);clone.querySelector('button')?.remove();const t=clone.textContent.trim();try{await navigator.clipboard.writeText(t)}catch(e){const area=document.createElement('textarea');area.value=t;area.style.position='fixed';area.style.opacity='0';document.body.append(area);area.select();document.execCommand('copy');area.remove()}btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy',900)}
 document.querySelectorAll('input[type="radio"][name="next"]').forEach((radio,i)=>{radio.checked=storage.get('next-step')===String(i);radio.addEventListener('change',()=>storage.set('next-step',String(i))) });
-const top=document.getElementById('top');addEventListener('scroll',()=>top.classList.toggle('show',scrollY>500));top.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const topBtn=document.getElementById('top');addEventListener('scroll',()=>topBtn.classList.toggle('show',scrollY>500));topBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 </script>
 
 <!-- Journey Kit: pacing + progress layer -->
